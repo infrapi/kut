@@ -6,7 +6,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	infraerrors "github.com/infrapi/lib/pkg/errors"
+	infraerrors "github.com/infrapi/kut/pkg/errors"
 )
 
 // ProtectedResourcePath is a root's protected resource metadata (RFC 9728),

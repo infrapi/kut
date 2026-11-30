@@ -8,7 +8,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/infrapi/lib/pkg/api"
+	"github.com/infrapi/kut/pkg/api"
 )
 
 func TestAPIGroup(t *testing.T) {

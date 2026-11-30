@@ -20,8 +20,8 @@ import (
 
 	"resty.dev/v3"
 
-	"github.com/infrapi/lib/pkg/api"
-	"github.com/infrapi/lib/pkg/std"
+	"github.com/infrapi/kut/pkg/api"
+	"github.com/infrapi/kut/pkg/std"
 )
 
 // Client calls one API of an InfraPI service. It carries the options it was built with and

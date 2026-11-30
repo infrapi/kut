@@ -7,7 +7,7 @@ weight: 90
 # tofu
 
 ```go
-import "github.com/infrapi/lib/pkg/tofu"
+import "github.com/infrapi/kut/pkg/tofu"
 ```
 
 Drives OpenTofu-protocol provider plugins — [`terraform-provider-local`](https://registry.terraform.io/providers/hashicorp/local),
@@ -40,7 +40,7 @@ res, err := provider.Create(ctx, "local_file", map[string]any{
 })
 ```
 
-`res` is a [`Resource`](https://pkg.go.dev/github.com/infrapi/lib/pkg/tofu#Resource):
+`res` is a [`Resource`](https://pkg.go.dev/github.com/infrapi/kut/pkg/tofu#Resource):
 its attributes as a plain Go map, plus the bookkeeping data the provider
 needs to see again in `Read`, `Update` or `Delete`. Persisting it between
 runs is the caller's job; this package keeps none of its own state.
@@ -93,7 +93,7 @@ diagnostics, the status says whose fault it is:
 | applying, reading, importing, deleting, configuring | `502` | `upstream_error` |
 
 The diagnostics themselves, and the step, are in a wrapped
-[`DiagnosticsError`](https://pkg.go.dev/github.com/infrapi/lib/pkg/tofu#DiagnosticsError):
+[`DiagnosticsError`](https://pkg.go.dev/github.com/infrapi/kut/pkg/tofu#DiagnosticsError):
 
 ```go
 var de *tofu.DiagnosticsError
@@ -164,7 +164,7 @@ is inferred as for `Update` (below), with the same limit.
 
 ## Multiple providers
 
-A [`Registry`](https://pkg.go.dev/github.com/infrapi/lib/pkg/tofu#Registry)
+A [`Registry`](https://pkg.go.dev/github.com/infrapi/kut/pkg/tofu#Registry)
 keeps a set of named, running providers, so a caller can drive resources
 across several plugins at once and close every one of them together:
 
@@ -178,7 +178,7 @@ random, err := registry.Start(ctx, "random", "./terraform-provider-random")
 
 ## Declarative apply
 
-A [`Plan`](https://pkg.go.dev/github.com/infrapi/lib/pkg/tofu#Plan) lists the
+A [`Plan`](https://pkg.go.dev/github.com/infrapi/kut/pkg/tofu#Plan) lists the
 provider plugins to launch and the resources each one owns, as data:
 
 ```go

@@ -10,7 +10,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	infraerrors "github.com/infrapi/lib/pkg/errors"
+	infraerrors "github.com/infrapi/kut/pkg/errors"
 )
 
 // The document is read once, then kept: two decisions, one discovery.

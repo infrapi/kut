@@ -10,7 +10,7 @@ import (
 	"github.com/opentofu/provider-client/tofuprovider/providerops"
 	"github.com/opentofu/provider-client/tofuprovider/providerschema"
 
-	infraerrors "github.com/infrapi/lib/pkg/errors"
+	infraerrors "github.com/infrapi/kut/pkg/errors"
 )
 
 // Provider is a running connection to a single OpenTofu-protocol provider

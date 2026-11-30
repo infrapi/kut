@@ -11,9 +11,9 @@ import (
 	"github.com/getkin/kin-openapi/openapi3"
 	"github.com/gin-gonic/gin"
 
-	"github.com/infrapi/lib/pkg/api"
-	infraerrors "github.com/infrapi/lib/pkg/errors"
-	"github.com/infrapi/lib/pkg/events"
+	"github.com/infrapi/kut/pkg/api"
+	infraerrors "github.com/infrapi/kut/pkg/errors"
+	"github.com/infrapi/kut/pkg/events"
 )
 
 // CheckedUserKey is where pkg/auth's RequireAccess keeps the caller's

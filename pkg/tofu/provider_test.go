@@ -12,8 +12,8 @@ import (
 
 	"github.com/zclconf/go-cty/cty"
 
-	infraerrors "github.com/infrapi/lib/pkg/errors"
-	"github.com/infrapi/lib/pkg/tofu"
+	infraerrors "github.com/infrapi/kut/pkg/errors"
+	"github.com/infrapi/kut/pkg/tofu"
 )
 
 func startLocalProvider(t *testing.T, name string) *tofu.Provider {

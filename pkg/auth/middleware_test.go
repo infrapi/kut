@@ -10,8 +10,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/infrapi/lib/pkg/api"
-	"github.com/infrapi/lib/pkg/server"
+	"github.com/infrapi/kut/pkg/api"
+	"github.com/infrapi/kut/pkg/server"
 )
 
 func init() { gin.SetMode(gin.TestMode) }

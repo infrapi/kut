@@ -7,7 +7,7 @@ import (
 	"net/http"
 	"strings"
 
-	infraerrors "github.com/infrapi/lib/pkg/errors"
+	infraerrors "github.com/infrapi/kut/pkg/errors"
 )
 
 // DiscoveryPath is where Kayra serves its discovery document, without

@@ -6,8 +6,8 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/infrapi/lib/pkg/api"
-	"github.com/infrapi/lib/pkg/config"
+	"github.com/infrapi/kut/pkg/api"
+	"github.com/infrapi/kut/pkg/config"
 )
 
 // APIIndexPath is where the engine lists its API groups, at its own root,

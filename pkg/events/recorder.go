@@ -9,7 +9,7 @@ import (
 
 	"github.com/prometheus/client_golang/prometheus"
 
-	"github.com/infrapi/lib/pkg/logger"
+	"github.com/infrapi/kut/pkg/logger"
 )
 
 // Options configure a Recorder. Every duration and size has a default.

@@ -8,7 +8,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	infraerrors "github.com/infrapi/lib/pkg/errors"
+	infraerrors "github.com/infrapi/kut/pkg/errors"
 )
 
 // The paths of the engine's own endpoints are relative to the root

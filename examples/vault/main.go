@@ -8,7 +8,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 
-	infravault "github.com/infrapi/lib/pkg/vault"
+	infravault "github.com/infrapi/kut/pkg/vault"
 )
 
 func main() {

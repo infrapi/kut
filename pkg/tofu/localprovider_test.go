@@ -46,7 +46,7 @@ func randomProviderExe(t *testing.T) string {
 func providerExe(t *testing.T, name, version string) string {
 	t.Helper()
 
-	cacheDir := filepath.Join(os.TempDir(), "infrapi-lib-tofu-testcache")
+	cacheDir := filepath.Join(os.TempDir(), "infrapi-kut-tofu-testcache")
 	exe := filepath.Join(cacheDir, fmt.Sprintf("terraform-provider-%s_%s_%s_%s", name, version, runtime.GOOS, runtime.GOARCH))
 
 	if _, err := os.Stat(exe); err == nil {

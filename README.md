@@ -1,4 +1,4 @@
-# infrapi/lib
+# Kut
 
 Opinionated Go building blocks shared by InfraPI services.
 
@@ -10,13 +10,19 @@ Packages: [`api`](docs/packages/api.md), [`auth`](docs/packages/auth.md),
 [`vault`](docs/packages/vault.md). The [package table](docs/index.md#packages) says what
 each one does and lists its import path.
 
+## Why "Kut"
+
+In Turkic belief, kut (Old Turkic 𐰴𐰆𐱃, "blessing", "fortune") is the force
+that gives a body its life and ties it to the heavens; the khagans held it as
+the sign of their mandate to rule. Kut is that force for InfraPI's services:
+each one gets its life from it, its settings, endpoints, contract and errors,
+and, through its auth, the mandate Kayra gives each call.
+
 ## Install
 
 ```bash
-go get github.com/infrapi/lib@v0.21.0
+go get github.com/infrapi/kut@v0.1.0
 ```
-
-Pin the version: `@latest` resolves to old v1 tags, not the current release.
 
 Requires Go 1.27.4 or later.
 
@@ -28,9 +34,9 @@ package main
 import (
 	"log"
 
-	"github.com/infrapi/lib/pkg/api"
-	"github.com/infrapi/lib/pkg/config"
-	"github.com/infrapi/lib/pkg/server"
+	"github.com/infrapi/kut/pkg/api"
+	"github.com/infrapi/kut/pkg/config"
+	"github.com/infrapi/kut/pkg/server"
 )
 
 // the engine's own endpoints are served under its root: /apis/widgets.infrapi.io/v1/-/
@@ -62,4 +68,4 @@ Continue with [Getting started](docs/getting-started.md), or browse the [documen
 
 ## License
 
-Apache 2.0, see [LICENSE](https://github.com/infrapi/lib/blob/main/LICENSE).
+Apache 2.0, see [LICENSE](https://github.com/infrapi/kut/blob/main/LICENSE).

@@ -5,8 +5,8 @@ import (
 	"log"
 	"os"
 
-	"github.com/infrapi/lib/pkg/config"
-	"github.com/infrapi/lib/pkg/logger"
+	"github.com/infrapi/kut/pkg/config"
+	"github.com/infrapi/kut/pkg/logger"
 )
 
 func main() {

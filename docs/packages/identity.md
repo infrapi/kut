@@ -7,7 +7,7 @@ weight: 45
 # identity
 
 ```go
-import "github.com/infrapi/lib/pkg/identity"
+import "github.com/infrapi/kut/pkg/identity"
 ```
 
 A registered API can have an identity of its own at Kayra,

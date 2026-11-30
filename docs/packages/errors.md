@@ -7,7 +7,7 @@ weight: 50
 # errors
 
 ```go
-import infraerrors "github.com/infrapi/lib/pkg/errors"
+import infraerrors "github.com/infrapi/kut/pkg/errors"
 ```
 
 One error type for everything a service hands back to an API client. Its JSON

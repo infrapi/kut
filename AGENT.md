@@ -4,7 +4,7 @@ Working notes for coding agents on this repository. Read before touching code.
 
 ## Project
 
-`github.com/infrapi/lib` is a Go 1.27.4 library, no binary. The packages that
+`github.com/infrapi/kut` is a Go 1.27.4 library, no binary. The packages that
 InfraPI services import:
 
 ```text
@@ -16,7 +16,7 @@ pkg/events    the service's events to Kayra's events.<domain>: recorder, series,
 pkg/identity  the service's own identity at Kayra (system:api:<group>): EC P-256 key, -/jwks.json, ES256 assertions
 pkg/listener  service socket, TCP or systemd socket activation
 pkg/server    gin.Engine factory (CORS, proxies, <root>/-/{metadata,healthz,readyz,metrics,openapi.json,docs} per API group root, /.well-known/api.json, all open), APIGroup
-pkg/std       a catch-all of small helpers, stdlib only: UserAgent (<service>/<version>), on lib's HTTP requests
+pkg/std       a catch-all of small helpers, stdlib only: UserAgent (<service>/<version>), on Kut's HTTP requests
 pkg/tofu      drive any OpenTofu provider plugin/resource type, and a declarative apply/destroy on top
 examples/     one runnable program per package
 docs/         Markdown pages, published by the infrapi/docs Hugo portal
@@ -91,7 +91,7 @@ Styling lives in the portal, not here.
   `terraform-provider-random` binaries (random for import):
   `github.com/opentofu/provider-client`'s `Provider` interface is sealed, so
   it cannot be mocked. The tests download and cache the binaries under
-  `$TMPDIR/infrapi-lib-tofu-testcache` on first use and `t.Skip` if there is
+  `$TMPDIR/infrapi-kut-tofu-testcache` on first use and `t.Skip` if there is
   no network access, so `make test` still passes offline once the cache is
   warm, or skips cleanly if it never was.
 - `provider-client` does not expose a plan response's "requires replacement"

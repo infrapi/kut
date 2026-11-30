@@ -21,7 +21,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/infrapi/lib/pkg/identity"
+	"github.com/infrapi/kut/pkg/identity"
 )
 
 // fakeAS is Kayra's authorization server: its metadata, with a public

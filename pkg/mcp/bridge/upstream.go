@@ -9,7 +9,7 @@ import (
 
 	sdk "github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/infrapi/lib/pkg/std"
+	"github.com/infrapi/kut/pkg/std"
 )
 
 type headersKey struct{}

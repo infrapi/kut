@@ -8,8 +8,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/infrapi/lib/pkg/api"
-	infraclient "github.com/infrapi/lib/pkg/client"
+	"github.com/infrapi/kut/pkg/api"
+	infraclient "github.com/infrapi/kut/pkg/client"
 )
 
 // myapp is the API the local server exposes: every request of the examples

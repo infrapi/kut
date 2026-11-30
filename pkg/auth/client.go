@@ -19,8 +19,8 @@ import (
 	"sync"
 	"time"
 
-	infraerrors "github.com/infrapi/lib/pkg/errors"
-	"github.com/infrapi/lib/pkg/std"
+	infraerrors "github.com/infrapi/kut/pkg/errors"
+	"github.com/infrapi/kut/pkg/std"
 )
 
 // UserinfoPath is the endpoint a token is verified against.

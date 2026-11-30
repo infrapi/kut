@@ -7,7 +7,7 @@ import (
 
 	"github.com/opentofu/provider-client/tofuprovider/providerops"
 
-	infraerrors "github.com/infrapi/lib/pkg/errors"
+	infraerrors "github.com/infrapi/kut/pkg/errors"
 )
 
 // Phase names the step of the provider protocol a provider's diagnostics

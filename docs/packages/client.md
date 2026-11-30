@@ -7,7 +7,7 @@ weight: 30
 # client
 
 ```go
-import infraclient "github.com/infrapi/lib/pkg/client"
+import infraclient "github.com/infrapi/kut/pkg/client"
 ```
 
 The client of the APIs InfraPI services expose with [`server`](server.md): a

@@ -8,7 +8,7 @@ import (
 	"os"
 	"strconv"
 
-	"github.com/infrapi/lib/pkg/config"
+	"github.com/infrapi/kut/pkg/config"
 )
 
 // systemdListenFD is SD_LISTEN_FDS_START: systemd passes the first socket it

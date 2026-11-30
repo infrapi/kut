@@ -7,7 +7,7 @@ import (
 
 	api "github.com/hashicorp/vault-client-go"
 
-	infraerrors "github.com/infrapi/lib/pkg/errors"
+	infraerrors "github.com/infrapi/kut/pkg/errors"
 )
 
 // classify turns a failed call to Vault into the [infraerrors.Error] it

@@ -1,8 +1,8 @@
-// Package std holds the small helpers, standard library only, that lib's
+// Package std holds the small helpers, standard library only, that Kut's
 // packages and the services share.
 package std
 
-// The User-Agent of the HTTP requests infrapi/lib makes for a service: to
+// The User-Agent of the HTTP requests infrapi/kut makes for a service: to
 // Kayra (auth, events), to a bridged MCP server, to another API (client).
 // The service's binary and version, from the binary's build information,
 // as one product token (RFC 9110):

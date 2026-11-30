@@ -7,7 +7,7 @@ weight: 100
 # tracing
 
 ```go
-import "github.com/infrapi/lib/pkg/tracing"
+import "github.com/infrapi/kut/pkg/tracing"
 ```
 
 Sends a service's traces over OTLP. It sets OpenTelemetry's tracer provider and

@@ -8,8 +8,8 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/infrapi/lib/pkg/events"
-	"github.com/infrapi/lib/pkg/identity"
+	"github.com/infrapi/kut/pkg/events"
+	"github.com/infrapi/kut/pkg/identity"
 )
 
 // Option adjusts the engine NewServerGin builds.

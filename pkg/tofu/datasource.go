@@ -8,7 +8,7 @@ import (
 	"github.com/opentofu/provider-client/tofuprovider/providerops"
 	"github.com/opentofu/provider-client/tofuprovider/providerschema"
 
-	infraerrors "github.com/infrapi/lib/pkg/errors"
+	infraerrors "github.com/infrapi/kut/pkg/errors"
 )
 
 // DataSourceTypes returns the names of the data sources this provider

@@ -17,7 +17,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/infrapi/lib/pkg/mcp"
+	"github.com/infrapi/kut/pkg/mcp"
 )
 
 // contract describes things: read one, create one (with a dry run), delete

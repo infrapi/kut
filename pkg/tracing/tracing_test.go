@@ -14,7 +14,7 @@ import (
 	"go.opentelemetry.io/otel/propagation"
 	"go.opentelemetry.io/otel/trace"
 
-	"github.com/infrapi/lib/pkg/config"
+	"github.com/infrapi/kut/pkg/config"
 )
 
 var app = &config.AppConfig{AppName: "hello-api", AppPlatform: "sandbox", AppRegion: "eu-west-1",

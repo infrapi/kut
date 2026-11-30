@@ -1,4 +1,4 @@
-module github.com/infrapi/lib
+module github.com/infrapi/kut
 
 go 1.27.4
 

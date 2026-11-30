@@ -13,9 +13,9 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/infrapi/lib/pkg/api"
-	"github.com/infrapi/lib/pkg/config"
-	infraserver "github.com/infrapi/lib/pkg/server"
+	"github.com/infrapi/kut/pkg/api"
+	"github.com/infrapi/kut/pkg/config"
+	infraserver "github.com/infrapi/kut/pkg/server"
 )
 
 // widgets is the API group the examples serve: the engine's own endpoints

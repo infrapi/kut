@@ -8,7 +8,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/infrapi/lib/pkg/identity"
+	"github.com/infrapi/kut/pkg/identity"
 )
 
 // Each root's -/jwks.json, without a token: every key's public half.

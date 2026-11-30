@@ -7,7 +7,7 @@ import (
 	"io"
 	"net/http"
 
-	infraerrors "github.com/infrapi/lib/pkg/errors"
+	infraerrors "github.com/infrapi/kut/pkg/errors"
 )
 
 // AuthorizeRequest mirrors Kayra's rbac.AuthorizeRequest: Namespace and

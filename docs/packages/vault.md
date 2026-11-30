@@ -7,7 +7,7 @@ weight: 110
 # vault
 
 ```go
-import infravault "github.com/infrapi/lib/pkg/vault"
+import infravault "github.com/infrapi/kut/pkg/vault"
 ```
 
 Wraps [`github.com/hashicorp/vault-client-go`](https://pkg.go.dev/github.com/hashicorp/vault-client-go)

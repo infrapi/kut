@@ -7,7 +7,7 @@ weight: 80
 # server
 
 ```go
-import "github.com/infrapi/lib/pkg/server"
+import "github.com/infrapi/kut/pkg/server"
 ```
 
 One constructor that turns an `*config.AppConfig` into a ready `*gin.Engine`, serving

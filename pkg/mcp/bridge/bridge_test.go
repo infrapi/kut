@@ -19,12 +19,12 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/infrapi/lib/pkg/auth"
-	"github.com/infrapi/lib/pkg/config"
-	infraerrors "github.com/infrapi/lib/pkg/errors"
-	"github.com/infrapi/lib/pkg/mcp"
-	"github.com/infrapi/lib/pkg/mcp/bridge"
-	"github.com/infrapi/lib/pkg/server"
+	"github.com/infrapi/kut/pkg/auth"
+	"github.com/infrapi/kut/pkg/config"
+	infraerrors "github.com/infrapi/kut/pkg/errors"
+	"github.com/infrapi/kut/pkg/mcp"
+	"github.com/infrapi/kut/pkg/mcp/bridge"
+	"github.com/infrapi/kut/pkg/server"
 )
 
 const (
@@ -313,7 +313,7 @@ func TestContract(t *testing.T) {
 	assert.NotContains(t, doc.Paths[base+"/mcp-prometheus/{tool}"], "post")
 
 	// Kayra authorizes a call on the resource of its family, verb get for
-	// a read, create for a write: as lib's auth reads the request's path.
+	// a read, create for a write: as Kut's auth reads the request's path.
 	for path, verb := range map[string]string{
 		"prometheus/query_prometheus": "get", "dashboards/update_dashboard": "create",
 	} {

@@ -13,7 +13,7 @@ import (
 	"github.com/getkin/kin-openapi/openapi3"
 	"github.com/gin-gonic/gin"
 
-	"github.com/infrapi/lib/pkg/config"
+	"github.com/infrapi/kut/pkg/config"
 )
 
 // Like the engine's other endpoints, these paths are relative to its root.

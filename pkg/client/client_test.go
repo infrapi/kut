@@ -19,8 +19,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/infrapi/lib/pkg/api"
-	"github.com/infrapi/lib/pkg/std"
+	"github.com/infrapi/kut/pkg/api"
+	"github.com/infrapi/kut/pkg/std"
 )
 
 // compute is the API the test server exposes.

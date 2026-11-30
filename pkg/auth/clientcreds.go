@@ -14,8 +14,8 @@ import (
 	"sync"
 	"time"
 
-	infraerrors "github.com/infrapi/lib/pkg/errors"
-	"github.com/infrapi/lib/pkg/identity"
+	infraerrors "github.com/infrapi/kut/pkg/errors"
+	"github.com/infrapi/kut/pkg/identity"
 )
 
 // AuthorizationServerMetadataPath is where Kayra's authorization server

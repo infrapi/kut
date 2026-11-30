@@ -11,7 +11,7 @@ import (
 // ---- GetString
 
 func TestGetString_assign_dotenv(t *testing.T) {
-	t.Setenv("INFRAPI_CONFIG_DOTENV_FILE", "lib_test.env")
+	t.Setenv("INFRAPI_CONFIG_DOTENV_FILE", "kut_test.env")
 	c, err := NewConfig()
 	require.NoError(t, err)
 
@@ -104,7 +104,7 @@ func TestGetString_with_validator_failure_sensible(t *testing.T) {
 // ---- GetBool
 
 func TestGetBool_assign_dotenv(t *testing.T) {
-	t.Setenv("INFRAPI_CONFIG_DOTENV_FILE", "lib_test.env")
+	t.Setenv("INFRAPI_CONFIG_DOTENV_FILE", "kut_test.env")
 	c, err := NewConfig()
 	require.NoError(t, err)
 
@@ -156,7 +156,7 @@ func TestGetBool_parse_error(t *testing.T) {
 // ---- GetInt
 
 func TestGetInt_assign_dotenv(t *testing.T) {
-	t.Setenv("INFRAPI_CONFIG_DOTENV_FILE", "lib_test.env")
+	t.Setenv("INFRAPI_CONFIG_DOTENV_FILE", "kut_test.env")
 	c, err := NewConfig()
 	require.NoError(t, err)
 
@@ -208,7 +208,7 @@ func TestGetInt_parse_error(t *testing.T) {
 // ---- GetInt64
 
 func TestGetInt64_assign_dotenv(t *testing.T) {
-	t.Setenv("INFRAPI_CONFIG_DOTENV_FILE", "lib_test.env")
+	t.Setenv("INFRAPI_CONFIG_DOTENV_FILE", "kut_test.env")
 	c, err := NewConfig()
 	require.NoError(t, err)
 
@@ -260,7 +260,7 @@ func TestGetInt64_parse_error(t *testing.T) {
 // ---- GetSliceString
 
 func TestGetSliceString_assign_dotenv(t *testing.T) {
-	t.Setenv("INFRAPI_CONFIG_DOTENV_FILE", "lib_test.env")
+	t.Setenv("INFRAPI_CONFIG_DOTENV_FILE", "kut_test.env")
 	c, err := NewConfig()
 	require.NoError(t, err)
 
@@ -312,7 +312,7 @@ func TestGetSliceString_parse_error(t *testing.T) {
 // ---- GetDuration
 
 func TestGetDuration_assign_dotenv(t *testing.T) {
-	t.Setenv("INFRAPI_CONFIG_DOTENV_FILE", "lib_test.env")
+	t.Setenv("INFRAPI_CONFIG_DOTENV_FILE", "kut_test.env")
 	c, err := NewConfig()
 	require.NoError(t, err)
 
@@ -364,12 +364,12 @@ func TestGetDuration_parse_error(t *testing.T) {
 // ---- NewConfig
 
 func TestNewConfig_success(t *testing.T) {
-	t.Setenv("INFRAPI_CONFIG_DOTENV_FILE", "lib_test.env")
+	t.Setenv("INFRAPI_CONFIG_DOTENV_FILE", "kut_test.env")
 	c, err := NewConfig()
 	require.NoError(t, err)
 	assert.NotNil(t, c)
 	assert.NotNil(t, c.Values)
-	assert.Equal(t, "lib_test.env", c.Path)
+	assert.Equal(t, "kut_test.env", c.Path)
 }
 
 func TestNewConfig_file_not_found(t *testing.T) {
@@ -380,11 +380,11 @@ func TestNewConfig_file_not_found(t *testing.T) {
 }
 
 func TestNewConfig_custom_dotenv_file(t *testing.T) {
-	t.Setenv("INFRAPI_CONFIG_DOTENV_FILE", "lib_test.env")
+	t.Setenv("INFRAPI_CONFIG_DOTENV_FILE", "kut_test.env")
 	c, err := NewConfig()
 	require.NoError(t, err)
 	assert.NotNil(t, c)
-	assert.Equal(t, "lib_test.env", c.Path)
+	assert.Equal(t, "kut_test.env", c.Path)
 }
 
 // Test getDotEnv function coverage - default path

@@ -7,7 +7,7 @@ weight: 70
 # logger
 
 ```go
-import "github.com/infrapi/lib/pkg/logger"
+import "github.com/infrapi/kut/pkg/logger"
 ```
 
 Builds the `*logger.Logger` a service's own code logs through, with one shared

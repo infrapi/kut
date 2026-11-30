@@ -14,8 +14,8 @@ import (
 	"github.com/gin-gonic/gin"
 	log "github.com/sirupsen/logrus"
 
-	"github.com/infrapi/lib/pkg/config"
-	"github.com/infrapi/lib/pkg/identity"
+	"github.com/infrapi/kut/pkg/config"
+	"github.com/infrapi/kut/pkg/identity"
 )
 
 // NewServerGin creates a gin.Engine pre-configured from the supplied AppConfig:

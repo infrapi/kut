@@ -9,9 +9,9 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/infrapi/lib/pkg/api"
-	infraclient "github.com/infrapi/lib/pkg/client"
-	infraserver "github.com/infrapi/lib/pkg/server"
+	"github.com/infrapi/kut/pkg/api"
+	infraclient "github.com/infrapi/kut/pkg/client"
+	infraserver "github.com/infrapi/kut/pkg/server"
 )
 
 // compute is the API every example below builds, parses or serves.

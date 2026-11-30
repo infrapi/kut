@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	infraerrors "github.com/infrapi/lib/pkg/errors"
+	infraerrors "github.com/infrapi/kut/pkg/errors"
 )
 
 func render(err error) (int, map[string]any) {

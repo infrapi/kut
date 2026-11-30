@@ -7,7 +7,7 @@ import (
 	"net/http"
 	"os"
 
-	infraerrors "github.com/infrapi/lib/pkg/errors"
+	infraerrors "github.com/infrapi/kut/pkg/errors"
 )
 
 func main() {

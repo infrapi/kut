@@ -11,10 +11,10 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/infrapi/lib/pkg/api"
-	infraauth "github.com/infrapi/lib/pkg/auth"
-	"github.com/infrapi/lib/pkg/config"
-	infraserver "github.com/infrapi/lib/pkg/server"
+	"github.com/infrapi/kut/pkg/api"
+	infraauth "github.com/infrapi/kut/pkg/auth"
+	"github.com/infrapi/kut/pkg/config"
+	infraserver "github.com/infrapi/kut/pkg/server"
 )
 
 func main() {

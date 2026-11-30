@@ -12,8 +12,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/infrapi/lib/pkg/logger"
-	"github.com/infrapi/lib/pkg/std"
+	"github.com/infrapi/kut/pkg/logger"
+	"github.com/infrapi/kut/pkg/std"
 )
 
 // Sender sends events somewhere: Kayra, or the service's log.

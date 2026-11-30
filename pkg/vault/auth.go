@@ -12,7 +12,7 @@ import (
 	api "github.com/hashicorp/vault-client-go"
 	"github.com/hashicorp/vault-client-go/schema"
 
-	infraerrors "github.com/infrapi/lib/pkg/errors"
+	infraerrors "github.com/infrapi/kut/pkg/errors"
 )
 
 // DefaultAppRoleMountPath is used when AppRoleLogin.MountPath is empty,

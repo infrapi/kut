@@ -7,7 +7,7 @@ weight: 40
 # config
 
 ```go
-import "github.com/infrapi/lib/pkg/config"
+import "github.com/infrapi/kut/pkg/config"
 ```
 
 Reads a dotenv file once, then hands out typed and validated values.

@@ -7,7 +7,7 @@ weight: 60
 # listener
 
 ```go
-import "github.com/infrapi/lib/pkg/listener"
+import "github.com/infrapi/kut/pkg/listener"
 ```
 
 Opens the socket a service accepts connections on, from the same `AppConfig` the

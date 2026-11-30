@@ -7,7 +7,7 @@ weight: 10
 # api
 
 ```go
-import "github.com/infrapi/lib/pkg/api"
+import "github.com/infrapi/kut/pkg/api"
 ```
 
 The URL layout every InfraPI service exposes its resources under. [`server`](server.md)

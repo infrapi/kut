@@ -7,7 +7,7 @@ weight: 20
 # auth
 
 ```go
-import infraauth "github.com/infrapi/lib/pkg/auth"
+import infraauth "github.com/infrapi/kut/pkg/auth"
 ```
 
 Authenticates requests against an upstream authentication service: it forwards the

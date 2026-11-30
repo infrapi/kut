@@ -54,10 +54,10 @@ import (
 	"github.com/gin-gonic/gin"
 	sdk "github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/infrapi/lib/pkg/auth"
-	infraerrors "github.com/infrapi/lib/pkg/errors"
-	"github.com/infrapi/lib/pkg/mcp"
-	"github.com/infrapi/lib/pkg/server"
+	"github.com/infrapi/kut/pkg/auth"
+	infraerrors "github.com/infrapi/kut/pkg/errors"
+	"github.com/infrapi/kut/pkg/mcp"
+	"github.com/infrapi/kut/pkg/server"
 )
 
 // DefaultProtocolVersion is the MCP protocol version a bridge opens its
@@ -302,7 +302,7 @@ func (b *Bridge) Contract(contract []byte, base string) ([]byte, error) {
 // collisions refuses a route of the contract, under base, of a resource a
 // bridged family is: the RBAC would grant both with one rule, and a route
 // <resource>/{id} would make gin panic beside <resource>/{tool}. The
-// resource is the path's after the namespace, as Kayra and lib's auth read
+// resource is the path's after the namespace, as Kayra and Kut's auth read
 // it.
 func (b *Bridge) collisions(doc *openapi3.T, base string) error {
 	bridged := map[string]bool{}

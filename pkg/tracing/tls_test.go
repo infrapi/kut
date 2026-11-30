@@ -24,7 +24,7 @@ import (
 	"github.com/stretchr/testify/require"
 	"go.opentelemetry.io/otel"
 
-	"github.com/infrapi/lib/pkg/config"
+	"github.com/infrapi/kut/pkg/config"
 )
 
 // pki is a private CA, a server certificate for 127.0.0.1 and a client

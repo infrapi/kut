@@ -7,7 +7,7 @@ weight: 75
 # mcp
 
 ```go
-import "github.com/infrapi/lib/pkg/mcp"
+import "github.com/infrapi/kut/pkg/mcp"
 ```
 
 Serves a service's API to AI agents over the [Model Context
@@ -100,7 +100,7 @@ progress; register it with `srv.RegisterOnShutdown(h.Close)`.
 ## Bridging another MCP server
 
 ```go
-import "github.com/infrapi/lib/pkg/mcp/bridge"
+import "github.com/infrapi/kut/pkg/mcp/bridge"
 ```
 
 `bridge` serves the tools of another MCP server, mcp-grafana say, as part of

@@ -14,7 +14,7 @@ import (
 	"log"
 	"os"
 
-	"github.com/infrapi/lib/pkg/tofu"
+	"github.com/infrapi/kut/pkg/tofu"
 )
 
 func main() {

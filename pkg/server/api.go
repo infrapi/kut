@@ -3,8 +3,8 @@ package server
 import (
 	"github.com/gin-gonic/gin"
 
-	"github.com/infrapi/lib/pkg/api"
-	infraerrors "github.com/infrapi/lib/pkg/errors"
+	"github.com/infrapi/kut/pkg/api"
+	infraerrors "github.com/infrapi/kut/pkg/errors"
 )
 
 // NamespaceParam is the route parameter APIGroup puts the namespace in.

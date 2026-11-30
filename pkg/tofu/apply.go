@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"net/http"
 
-	infraerrors "github.com/infrapi/lib/pkg/errors"
+	infraerrors "github.com/infrapi/kut/pkg/errors"
 )
 
 // Result is the outcome of a successful [Apply]: the resulting state of

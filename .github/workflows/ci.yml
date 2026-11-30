@@ -1,4 +1,4 @@
-# lib's CI, a library: no binary, no image; its release is the tag.
+# Kut's CI, a library: no binary, no image; its release is the tag.
 # infrapi/ci's Go workflow: the checks on a push or a pull request; on a push
 # to main, go-semantic-release makes the version and the GitHub release from
 # the conventional commits; the portal (infrapi/docs) and the org profile

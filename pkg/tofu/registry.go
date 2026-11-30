@@ -7,7 +7,7 @@ import (
 	"net/http"
 	"sync"
 
-	infraerrors "github.com/infrapi/lib/pkg/errors"
+	infraerrors "github.com/infrapi/kut/pkg/errors"
 )
 
 // Registry keeps a set of named, running providers, so a caller can drive

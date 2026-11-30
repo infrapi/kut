@@ -288,7 +288,7 @@ func TestGetAppUrl_error(t *testing.T) {
 func TestGetAppName_assign(t *testing.T) {
 	c := &Variables{
 		Values: map[string]string{
-			"INFRAPI_APP_NAME": "lib",
+			"INFRAPI_APP_NAME": "kut",
 		},
 		Path:          ".env",
 		DefaultConfig: NewDefaultConfig(),
@@ -296,7 +296,7 @@ func TestGetAppName_assign(t *testing.T) {
 
 	v, err := c.GetAppName()
 	require.NoError(t, err)
-	assert.Equal(t, "lib", v)
+	assert.Equal(t, "kut", v)
 }
 
 // trusted proxies
@@ -498,7 +498,7 @@ func TestGetAppCorsMaxAge_default(t *testing.T) {
 // GetAppConfig
 
 func TestGetAppConfig_success(t *testing.T) {
-	t.Setenv("INFRAPI_CONFIG_DOTENV_FILE", "lib_test.env")
+	t.Setenv("INFRAPI_CONFIG_DOTENV_FILE", "kut_test.env")
 
 	v, err := NewConfig()
 	require.NoError(t, err)
@@ -512,7 +512,7 @@ func TestGetAppConfig_success(t *testing.T) {
 }
 
 func TestGetAppConfig_nil_variables(t *testing.T) {
-	t.Setenv("INFRAPI_CONFIG_DOTENV_FILE", "lib_test.env")
+	t.Setenv("INFRAPI_CONFIG_DOTENV_FILE", "kut_test.env")
 
 	var v *Variables
 	config, err := v.GetAppConfig()

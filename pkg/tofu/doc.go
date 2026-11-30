@@ -43,7 +43,7 @@
 //		"filename": "./foo.bar",
 //	})
 //
-// Errors are [github.com/infrapi/lib/pkg/errors.Error] values: a
+// Errors are [github.com/infrapi/kut/pkg/errors.Error] values: a
 // configuration the provider refuses is a 422, a failure between the
 // provider and what it manages a 502, with the provider's diagnostics in a
 // wrapped [DiagnosticsError]. A change that cannot be made in place is

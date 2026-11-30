@@ -11,7 +11,7 @@ import (
 	"github.com/opentofu/provider-client/tofuprovider/providerops"
 	"github.com/opentofu/provider-client/tofuprovider/providerschema"
 
-	infraerrors "github.com/infrapi/lib/pkg/errors"
+	infraerrors "github.com/infrapi/kut/pkg/errors"
 )
 
 // Resource is a snapshot of one managed resource instance: its attribute

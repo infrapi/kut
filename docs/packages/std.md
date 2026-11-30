@@ -1,21 +1,21 @@
 ---
 title: std
-description: Small helpers, standard library only, that lib's packages and the services share; the User-Agent of lib's HTTP requests.
+description: Small helpers, standard library only, that Kut's packages and the services share; the User-Agent of Kut's HTTP requests.
 weight: 95
 ---
 
 # std
 
 ```go
-import "github.com/infrapi/lib/pkg/std"
+import "github.com/infrapi/kut/pkg/std"
 ```
 
-Small helpers that lib's packages and the services share. They use the
+Small helpers that Kut's packages and the services share. They use the
 standard library only, so importing them brings in no other dependency.
 
 ## User-Agent
 
-Every HTTP request lib makes for a service carries the service's name and
+Every HTTP request Kut makes for a service carries the service's name and
 version as its `User-Agent`, as one product token (RFC 9110). This covers the
 requests to Kayra ([`auth`](auth.md), [`events`](events.md)), to a bridged MCP
 server ([`mcp/bridge`](mcp.md#bridging-another-mcp-server)) and to another API

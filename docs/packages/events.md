@@ -7,7 +7,7 @@ weight: 42
 # events
 
 ```go
-import "github.com/infrapi/lib/pkg/events"
+import "github.com/infrapi/kut/pkg/events"
 ```
 
 Reports what happened to the service's resources to Kayra's
