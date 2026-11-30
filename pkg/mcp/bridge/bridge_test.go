@@ -428,7 +428,11 @@ func TestMCP(t *testing.T) {
 		Arguments: map[string]any{"namespace": "acme", "expr": "rate(x[5m])"}})
 	require.NoError(t, err)
 	require.False(t, res.IsError, res.Content)
-	assert.Equal(t, map[string]any{"expr": "rate(x[5m])", "result": []any{1.0}}, res.StructuredContent)
+	// compared as JSON: the MCP client decodes numbers as json.Number since
+	// go-sdk 1.9.0, float64 before; what the bridge answers is the JSON
+	structured, err := json.Marshal(res.StructuredContent)
+	require.NoError(t, err)
+	assert.JSONEq(t, `{"expr":"rate(x[5m])","result":[1]}`, string(structured))
 	c := u.last(t)
 	assert.Equal(t, map[string]any{"expr": "rate(x[5m])"}, c.args)
 	assert.Equal(t, "token-acme", c.token)
