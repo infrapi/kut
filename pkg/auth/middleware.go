@@ -54,6 +54,7 @@ func (a *Client) Middleware() gin.HandlerFunc {
 		}
 
 		c.Set(contextKey, user)
+		server.LogField(c, "user", user.Subject) // who, in the request's access log line
 		c.Next()
 	}
 }
@@ -125,6 +126,9 @@ func (a *Client) RequireAccess() gin.HandlerFunc {
 		if err != nil {
 			server.AbortError(c, err)
 			return
+		}
+		if d.User != "" {
+			server.LogField(c, "user", d.User) // who, allowed or not, in the access log line
 		}
 		allowed, reason := d.Allowed, d.Reason
 		if !allowed {

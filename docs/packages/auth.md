@@ -132,6 +132,10 @@ A missing or empty bearer header, or a token the service refuses, answers with a
 problem-detail response via [`server.AbortError`](server.md#answering-with-an-error) and
 stops the chain - no handler downstream runs.
 
+Both middlewares name the caller in the request's access log line, as `user`:
+`Middleware` the subject it verified, `RequireAccess` the one Kayra's check
+answered, for a refused request too.
+
 ## Caching Verify results
 
 A successful `Verify` is kept in memory for `ClientOptions.CacheTTL`, keyed by a SHA-256
