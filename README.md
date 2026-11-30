@@ -62,4 +62,4 @@ Continue with [Getting started](docs/getting-started.md), or browse the [documen
 
 ## License
 
-MIT, see [LICENSE](https://github.com/infrapi/lib/blob/main/LICENSE).
+Apache 2.0, see [LICENSE](https://github.com/infrapi/lib/blob/main/LICENSE).
