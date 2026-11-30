@@ -7,7 +7,7 @@ package std
 // The service's binary and version, from the binary's build information,
 // as one product token (RFC 9110):
 //
-//	tofu-api/v0.13.0
+//	mergen/v0.1.0
 //
 // so that the logs of whoever is called tell which service, at which
 // version, called; Go's own default, Go-http-client/1.1, tells nothing.

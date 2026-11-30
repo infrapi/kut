@@ -108,7 +108,7 @@ curl -s http://compute.example.com/.well-known/api.json
 ```
 
 `url` is the root on `AppUrl`, the root alone when it is not set. A root outside the
-`/apis/<group>/<version>` layout, such as tofu-api's `/grafana/v1`, has an empty `api`:
+`/apis/<group>/<version>` layout, such as Mergen's `/grafana/v1`, has an empty `api`:
 its `name` and `version` are its last segments. The path is `server.APIIndexPath`, the
 document `server.APIIndex`. A group whose service mounted an MCP endpoint at
 `<root>/-/mcp` (`server.MCPPath`) also has `links.mcp`: where an MCP client such as

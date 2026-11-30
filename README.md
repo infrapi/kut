@@ -12,7 +12,7 @@ each one does and lists its import path.
 
 ## Why "Kut"
 
-In Turkic belief, kut (Old Turkic 𐰴𐰆𐱃, "blessing", "fortune") is the force
+In Turkic belief, kut (Old Turkic *qut*, "blessing", "fortune") is the force
 that gives a body its life and ties it to the heavens; the khagans held it as
 the sign of their mandate to rule. Kut is that force for InfraPI's services:
 each one gets its life from it, its settings, endpoints, contract and errors,

@@ -24,7 +24,7 @@ service called, at which version. Go's default, `Go-http-client/1.1`, shows
 neither.
 
 ```text
-tofu-api/v0.13.0
+mergen/v0.1.0
 ```
 
 The name is the binary's: the last element of its main package's path
