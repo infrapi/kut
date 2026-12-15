@@ -14,6 +14,11 @@
 // cluster-scoped resource, segments alternate a resource or action name and
 // an instance id. The package has no dependency, so a client does not pull
 // in the server's.
+//
+// A resource, as Group.Path takes it and Parse returns it, is its segments
+// escaped (url.PathEscape) and joined by "/": an id holding a "/", such as a
+// composite eu-west/web-1, is one segment, vms/eu-west%2Fweb-1. Resource
+// builds one, Segments takes it apart.
 package api
 
 import (
@@ -67,11 +72,13 @@ func (g Group) NamespacePath(namespace string) string {
 	return g.Root() + "/" + namespacesSegment + "/" + namespace
 }
 
-// Path is the path of resource in namespace, each segment of resource
-// escaped: Path("core", "vm/123") is
+// Path is the path of resource in namespace: Path("core", "vm/123") is
 // /apis/compute.infrapi.io/v1/namespaces/core/vm/123. A cluster-scoped
 // resource is in no namespace: Path("", "flavors/large") is
-// /apis/compute.infrapi.io/v1/flavors/large.
+// /apis/compute.infrapi.io/v1/flavors/large. resource is escaped segments
+// (see Resource): each is unescaped then escaped again, so that "vm/a b" is
+// .../vm/a%20b, and an id holding "/" is given escaped,
+// Resource("vms", "eu-west/web-1").
 func (g Group) Path(namespace, resource string) (string, error) {
 	if err := g.Validate(); err != nil {
 		return "", err
@@ -81,17 +88,14 @@ func (g Group) Path(namespace, resource string) (string, error) {
 			return "", err
 		}
 	}
-	segments, err := splitResource(resource)
+	segments, err := Segments(resource)
 	if err != nil {
 		return "", err
 	}
-	for i, s := range segments {
-		segments[i] = url.PathEscape(s)
-	}
 	if namespace == "" {
-		return g.Root() + "/" + strings.Join(segments, "/"), nil
+		return g.Root() + "/" + Resource(segments...), nil
 	}
-	return g.NamespacePath(namespace) + "/" + strings.Join(segments, "/"), nil
+	return g.NamespacePath(namespace) + "/" + Resource(segments...), nil
 }
 
 // Path is an API path taken apart.
@@ -103,13 +107,15 @@ type Path struct {
 	// Namespace the resource lives in: "" for a cluster-scoped one.
 	Namespace string
 	// Resource is everything after the namespace, or the version for a
-	// cluster-scoped resource, without leading or trailing slash: vm,
-	// vm/123, vm/123/reboot.
+	// cluster-scoped resource, without leading or trailing slash, its
+	// segments escaped: vm, vm/123, vm/123/reboot, vms/eu-west%2Fweb-1.
+	// Segments takes it apart.
 	Resource string
 }
 
-// Parse takes apart an unescaped request path, such as net/http's
-// URL.Path, laid out as the package describes. A path is namespaced when
+// Parse takes apart an escaped request path, net/http's URL.EscapedPath(),
+// laid out as the package describes: never the unescaped URL.Path, where a
+// %2F within an id would be a separator. A path is namespaced when
 // "namespaces" follows the version, then a namespace and a resource;
 // otherwise it is cluster-scoped, its resource everything after the
 // version: /apis/system.infrapi.io/v1/namespaces/core is the cluster-scoped
@@ -134,11 +140,11 @@ func Parse(p string) (Path, error) {
 			return Path{}, err
 		}
 	}
-	segments, err := splitResource(resource)
+	segments, err := Segments(resource)
 	if err != nil {
 		return Path{}, err
 	}
-	return Path{API: group, Version: ver, Namespace: ns, Resource: strings.Join(segments, "/")}, nil
+	return Path{API: group, Version: ver, Namespace: ns, Resource: Resource(segments...)}, nil
 }
 
 // ValidateVersion reports whether version is like v1 or v2beta1.
@@ -158,20 +164,38 @@ func ValidateNamespace(namespace string) error {
 	return nil
 }
 
-// splitResource splits resource on "/", ignoring a leading or trailing one,
-// and refuses an empty, "." or ".." segment.
-func splitResource(resource string) ([]string, error) {
+// Segments takes resource apart: escaped segments joined by "/", a leading
+// or trailing one ignored. It returns each segment unescaped, and refuses
+// one that does not unescape, or is empty, "." or "..", escaped or not.
+func Segments(resource string) ([]string, error) {
 	trimmed := strings.Trim(resource, "/")
 	if trimmed == "" {
 		return nil, fmt.Errorf("api: empty resource")
 	}
-	segments := strings.Split(trimmed, "/")
-	for _, s := range segments {
+	escaped := strings.Split(trimmed, "/")
+	segments := make([]string, len(escaped))
+	for i, e := range escaped {
+		s, err := url.PathUnescape(e)
+		if err != nil {
+			return nil, fmt.Errorf("api: resource %q: %w", resource, err)
+		}
 		if s == "" || s == "." || s == ".." {
 			return nil, fmt.Errorf("api: resource %q has an empty, . or .. segment", resource)
 		}
+		segments[i] = s
 	}
 	return segments, nil
+}
+
+// Resource is segments, each escaped, joined by "/": Resource("rules",
+// "eu-west/web-1") is vms/eu-west%2Fweb-1, what Group.Path and pkg/client
+// take.
+func Resource(segments ...string) string {
+	escaped := make([]string, len(segments))
+	for i, s := range segments {
+		escaped[i] = url.PathEscape(s)
+	}
+	return strings.Join(escaped, "/")
 }
 
 // ValidateGroupName reports whether name is a group's full name: a lower

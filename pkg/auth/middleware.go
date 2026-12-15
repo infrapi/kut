@@ -100,13 +100,23 @@ func (a *Client) RequireAccess() gin.HandlerFunc {
 			}
 		}
 
-		p, err := api.Parse(c.Request.URL.Path)
+		// The escaped path: a %2F within an id is no separator, so the RBAC
+		// is asked about the route's resource, as the handler acts on it.
+		p, err := api.Parse(c.Request.URL.EscapedPath())
 		if err != nil {
 			server.AbortError(c, infraerrors.New(http.StatusNotFound, "auth.RequireAccess", "%s", err))
 			return
 		}
-		// api.Parse refused an empty resource already: ParseResource cannot fail.
-		resource, hasID, _ := ParseResource(p.Resource)
+		resource, hasID, err := ParseResource(p.Resource)
+		if err != nil {
+			server.AbortError(c, infraerrors.New(http.StatusNotFound, "auth.RequireAccess", "%s", err))
+			return
+		}
+		name, err := ObjectName(p.Resource)
+		if err != nil {
+			server.AbortError(c, infraerrors.New(http.StatusNotFound, "auth.RequireAccess", "%s", err))
+			return
+		}
 		verb, err := VerbFor(c.Request.Method, hasID)
 		if err != nil {
 			server.AbortError(c, infraerrors.New(http.StatusMethodNotAllowed, "auth.RequireAccess", "%s", err))
@@ -118,7 +128,7 @@ func (a *Client) RequireAccess() gin.HandlerFunc {
 			Api:       p.API,
 			Resource:  resource,
 			Verb:      verb,
-			Name:      ObjectName(p.Resource),
+			Name:      name,
 			RequestID: c.GetHeader(server.RequestIDHeader),
 			SourceIP:  c.ClientIP(),
 			UserAgent: c.Request.UserAgent(),
@@ -167,15 +177,19 @@ func CheckedUser(c *gin.Context) string {
 	return c.GetString(server.CheckedUserKey)
 }
 
-// ObjectName is the object a resource path names: web-1 for vms/web-1
-// and vms/web-1/reboot, "" for vms.
-func ObjectName(resource string) string {
-	segs := strings.Split(strings.Trim(resource, "/"), "/")
+// ObjectName is the object a resource path names, unescaped: web-1 for
+// vms/web-1 and vms/web-1/reboot, eu-west/web-1 for vms/eu-west%2Fweb-1,
+// "" for vms. resource is escaped, as pkg/api's Path.Resource is.
+func ObjectName(resource string) (string, error) {
+	segs, err := api.Segments(resource)
+	if err != nil {
+		return "", fmt.Errorf("auth: %w", err)
+	}
 	switch {
 	case len(segs) < 2:
-		return ""
+		return "", nil
 	case len(segs)%2 == 0:
-		return segs[len(segs)-1]
+		return segs[len(segs)-1], nil
 	}
-	return segs[len(segs)-2]
+	return segs[len(segs)-2], nil
 }

@@ -19,6 +19,9 @@ func TestParseResource(t *testing.T) {
 		{"/vm/123", "vm", true},
 		{"/vm/123/reboot", "vm/reboot", false},
 		{"/vm/123/reboot/456", "vm/reboot", true},
+		// an id holding "/", escaped: one segment
+		{"vm/eu-west%2Fweb-1", "vm", true},
+		{"vm/eu-west%2Fweb-1/reboot", "vm/reboot", false},
 	}
 
 	for _, tc := range cases {

@@ -75,12 +75,14 @@ func example2() {
 	fmt.Println()
 }
 
-// Example 3: Parse, what pkg/auth's RequireAccess runs on every request.
+// Example 3: Parse, what pkg/auth's RequireAccess runs on every request,
+// on the escaped path (URL.EscapedPath()).
 func example3() {
 	fmt.Println("--- Example 3: Parsing Request Paths ---")
 
 	for _, path := range []string{
 		"/apis/compute.infrapi.io/v1/namespaces/core/vm/123/reboot",
+		"/apis/compute.infrapi.io/v1/namespaces/core/vm/eu-west%2Fweb-1", // an id holding "/", escaped
 		"/apis/storage.infrapi.io/v2beta1/namespaces/edge/volume",
 		"/apis/authorization.infrapi.io/v1/check", // cluster-wide: not namespaced
 		"/api/v1/widgets", // the old layout

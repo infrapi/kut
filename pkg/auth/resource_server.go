@@ -15,7 +15,7 @@ import (
 
 // ResourceOf is a request path's resource (RFC 8707): ClientOptions.PublicURL
 // and the path's root, /apis/<group>/<version>. "" without PublicURL, or for
-// a path outside that layout.
+// a path outside that layout. path is escaped, URL.EscapedPath().
 func (a *Client) ResourceOf(path string) string {
 	p, err := api.Parse(path)
 	if a.publicURL == "" || err != nil {
@@ -44,7 +44,7 @@ func covers(aud []string, resource string) bool {
 // checkAudience refuses, 401, a token of Kayra's authorization server
 // issued for another resource than the request's.
 func (a *Client) checkAudience(c *gin.Context, user *UserInfo, origin string) bool {
-	resource := a.ResourceOf(c.Request.URL.Path)
+	resource := a.ResourceOf(c.Request.URL.EscapedPath())
 	if covers(user.Audience, resource) {
 		return true
 	}
@@ -59,7 +59,7 @@ func (a *Client) checkAudience(c *gin.Context, user *UserInfo, origin string) bo
 // token was sent but refused (RFC 6750).
 func (a *Client) unauthorized(c *gin.Context, tokenSent bool, err error) {
 	h := "Bearer"
-	if resource := a.ResourceOf(c.Request.URL.Path); resource != "" {
+	if resource := a.ResourceOf(c.Request.URL.EscapedPath()); resource != "" {
 		h += fmt.Sprintf(` resource_metadata="%s%s"`, resource, server.ProtectedResourcePath)
 	}
 	if tokenSent {

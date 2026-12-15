@@ -217,3 +217,65 @@ func TestRequireAccess_outsideLayout(t *testing.T) {
 
 	assert.Equal(t, http.StatusNotFound, w.Code)
 }
+
+// An id holding a "/" is sent escaped, %2F: RequireAccess reads the escaped
+// path, so the RBAC is asked about the route's resource and the whole id,
+// never about a part of the id taken for an action.
+func TestRequireAccess_escapedID(t *testing.T) {
+	var got []AuthorizeRequest
+	authSvc := httptest.NewServer(withDiscovery(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		var q AuthorizeRequest
+		assert.NoError(t, json.NewDecoder(r.Body).Decode(&q))
+		got = append(got, q)
+		_, err := w.Write([]byte(`{"allowed":true}`))
+		assert.NoError(t, err)
+	})))
+	defer authSvc.Close()
+	client, err := NewClient(ClientOptions{BaseURL: authSvc.URL})
+	require.NoError(t, err)
+
+	app := gin.New()
+	app.UseRawPath = true // as server.NewServerGin does
+	vms, err := server.APIGroup(app, api.Group{Name: "compute.infrapi.io", Version: "v1"})
+	require.NoError(t, err)
+	vms.Use(client.RequireAccess())
+	var ids []string
+	handler := func(c *gin.Context) { ids = append(ids, c.Param("id")); c.Status(http.StatusNoContent) }
+	vms.DELETE("/vms/:id", handler)
+	vms.POST("/vms/:id/reboot", handler)
+
+	for _, c := range []struct{ method, path string }{
+		{http.MethodDelete, "/apis/compute.infrapi.io/v1/namespaces/core/vms/eu-west%2Freboot"},
+		{http.MethodPost, "/apis/compute.infrapi.io/v1/namespaces/core/vms/eu-west%2Fweb-1/reboot"},
+	} {
+		req := httptest.NewRequest(c.method, c.path, nil)
+		req.Header.Set("Authorization", "Bearer good-token")
+		w := httptest.NewRecorder()
+		app.ServeHTTP(w, req)
+		require.Equal(t, http.StatusNoContent, w.Code, c.path)
+	}
+	assert.Equal(t, []string{"eu-west/reboot", "eu-west/web-1"}, ids, "the handlers get the ids unescaped")
+	require.Len(t, got, 2)
+	assert.Equal(t, "vms", got[0].Resource, "a delete of a vm, not of its action reboot")
+	assert.Equal(t, "delete", got[0].Verb)
+	assert.Equal(t, "eu-west/reboot", got[0].Name)
+	assert.Equal(t, "vms/reboot", got[1].Resource)
+	assert.Equal(t, "create", got[1].Verb)
+	assert.Equal(t, "eu-west/web-1", got[1].Name)
+}
+
+func TestObjectName(t *testing.T) {
+	for resource, want := range map[string]string{
+		"vms":                      "",
+		"vms/web-1":                "web-1",
+		"vms/web-1/reboot":         "web-1",
+		"vms/eu-west%2Fweb-1":      "eu-west/web-1",
+		"vms/web-1/disks/eu%2Fd-1": "eu/d-1",
+	} {
+		got, err := ObjectName(resource)
+		require.NoError(t, err, resource)
+		assert.Equal(t, want, got, resource)
+	}
+	_, err := ObjectName("vms/%zz")
+	assert.Error(t, err)
+}
