@@ -243,7 +243,7 @@ vms.GET("/vm/:id", getVM)
 vms.POST("/vm/:id/reboot", rebootVM)
 ```
 
-`RequireAccess` takes the request path apart with `api.Parse` - the API group
+`RequireAccess` takes the escaped request path apart with `api.Parse` - the API group
 (`compute.infrapi.io`) and the namespace come from it (none for a cluster-scoped
 resource, which Kayra decides on its cluster RBAC), `Resource`/`Verb` from the rest
 of the path and the HTTP method (see below) - and calls the authentication/authorization
@@ -267,9 +267,10 @@ and reaches the service independently), and it is never cached, so an edited rol
 rolebinding takes effect on the very next request.
 
 ```go
-p, err := api.Parse(c.Request.URL.Path)
+p, err := api.Parse(c.Request.URL.EscapedPath())
 resource, hasID, err := infraauth.ParseResource(p.Resource)
 verb, err := infraauth.VerbFor(c.Request.Method, hasID)
+name, err := infraauth.ObjectName(p.Resource) // unescaped: eu-west/web-1 for vm/eu-west%2Fweb-1
 ```
 
 These are what `RequireAccess` calls, exported in case a caller needs the
@@ -283,6 +284,10 @@ the HTTP method to the verb an RBAC rule grants: `GET` splits into
 regardless of id (`POST`→`"create"`, `PUT`→`"update"`,
 `PATCH`→`"patch"`, `DELETE`→`"delete"`) — an action call like
 `PATCH .../vm/123/reboot` is just as unambiguous as `PATCH .../vm/123`.
+
+The path is the escaped one: an id holding a `/`, sent as `%2F`, stays one id.
+`DELETE .../vm/eu-west%2Freboot` is `delete` on `vm`, name `eu-west/reboot`, never the
+action `vm/reboot` of a vm `eu-west`.
 
 ```go
 allowed, reason, err := client.Authorize(ctx, token, infraauth.AuthorizeRequest{

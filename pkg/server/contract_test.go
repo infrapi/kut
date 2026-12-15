@@ -98,3 +98,34 @@ func TestWithOpenAPI_refusesAnInvalidContract(t *testing.T) {
 		Content: []byte("openapi: 3.0.3\ninfo: {}\npaths: {}\n")}))
 	assert.ErrorContains(t, err, `OpenAPI document "broken"`)
 }
+
+var idsV1 = OpenAPISpec{Name: "vms v1", Path: "vms/v1.yaml", Content: []byte(`openapi: 3.0.3
+info: {title: VMs, version: "1"}
+paths:
+  /vms/v1/vms/{id}:
+    parameters:
+      - {name: id, in: path, required: true, schema: {type: string, maxLength: 40}}
+    get:
+      responses: {"200": {description: ok}}
+`)}
+
+// An id holding a "/", sent escaped as %2F, stays one segment: the
+// contract's router and gin match it as {id}, the handler gets it
+// unescaped. A raw "/" in an id is no route.
+func TestNewServerGin_escapedID(t *testing.T) {
+	app, err := NewServerGin(testAppConfig(t), []string{testRoot}, WithOpenAPI(idsV1))
+	require.NoError(t, err)
+	var ids []string
+	app.GET("/vms/v1/vms/:id", func(c *gin.Context) { ids = append(ids, c.Param("id")); c.Status(http.StatusNoContent) })
+
+	code, _ := call(t, app, http.MethodGet, "/vms/v1/vms/eu-west%2Fweb-1", "", nil)
+	assert.Equal(t, http.StatusNoContent, code)
+	code, _ = call(t, app, http.MethodGet, "/vms/v1/vms/web-1", "", nil)
+	assert.Equal(t, http.StatusNoContent, code)
+	assert.Equal(t, []string{"eu-west/web-1", "web-1"}, ids)
+
+	code, _ = call(t, app, http.MethodGet, "/vms/v1/vms/"+strings.Repeat("x", 41), "", nil)
+	assert.Equal(t, http.StatusBadRequest, code, "the contract still applies to the id")
+	code, _ = call(t, app, http.MethodGet, "/vms/v1/vms/eu-west/web-1", "", nil)
+	assert.Equal(t, http.StatusNotFound, code, "a raw / in an id")
+}

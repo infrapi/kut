@@ -47,6 +47,10 @@ if err := engine.Run(cfg.AppListenAddress); err != nil {
 - **Gin in release mode** — no debug line per route at start — unless
   `INFRAPI_APP_LOG_LEVEL` is `debug` or `trace`, or the mode was chosen already
   (`GIN_MODE`, or `gin.SetMode` before `NewServerGin`, as a test's `gin.TestMode`).
+- **Routing on the escaped path** (gin's `UseRawPath`): an id holding a `/`, a composite
+  id such as `eu-west/web-1`, is sent as `%2F` and stays one segment; the handler gets
+  `c.Param("id")` unescaped. A raw `/` in an id is no route, a `404`. See
+  [api](api.md#group).
 - **Six endpoints per root**, with nothing to configure, under `<root>/-/`, open to
   anyone: no token, no contract validation (see [Authentication](#authentication)).
   The roots are the second argument, one per API group the service serves
@@ -407,7 +411,7 @@ engine, err := server.NewServerGin(cfg, roots, server.WithAuth(kayra.Middleware(
 	server.WithOpenAPI(api.Contracts()...), server.WithEvents(rec))
 ```
 
-- **Its object:** the path's (`vms/web-1`), or a create body's `name`.
+- **Its object:** the path's (`vms/web-1`, `eu-west/web-1` for `vms/eu-west%2Fweb-1`), or a create body's `name`.
 - **Its user:** the one Kayra's check answered ([`auth.RequireAccess`](auth.md#authorizing-apiresourceverb-access));
   its `request_id`, the request's `X-Request-Id`.
 - **No event** for a read, a request the check refused or its contract

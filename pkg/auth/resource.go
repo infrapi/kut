@@ -4,6 +4,8 @@ import (
 	"fmt"
 	"net/http"
 	"strings"
+
+	"github.com/infrapi/kut/pkg/api"
 )
 
 // ParseResource splits rawResource — everything after a request's
@@ -22,13 +24,14 @@ import (
 // hasID reports whether the path ends on an id (an even total segment
 // count) rather than a name — this is what tells "list" (no id) apart
 // from "get" (has one) for the same GET method in VerbFor.
+//
+// rawResource is escaped, as pkg/api's Path.Resource is: an id holding a
+// "/" is one segment: vms/eu-west%2Fweb-1 is the vm eu-west/web-1.
 func ParseResource(rawResource string) (resource string, hasID bool, err error) {
-	trimmed := strings.Trim(rawResource, "/")
-	if trimmed == "" {
-		return "", false, fmt.Errorf("auth: empty resource")
+	segments, err := api.Segments(rawResource)
+	if err != nil {
+		return "", false, fmt.Errorf("auth: %w", err)
 	}
-
-	segments := strings.Split(trimmed, "/")
 	names := make([]string, 0, (len(segments)+1)/2)
 	for i, seg := range segments {
 		if i%2 == 0 {

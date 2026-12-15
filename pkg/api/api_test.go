@@ -43,6 +43,9 @@ func TestGroup_Path(t *testing.T) {
 		"/vm/123/":      "/apis/compute.infrapi.io/v1/namespaces/core/vm/123",
 		"vm/123/reboot": "/apis/compute.infrapi.io/v1/namespaces/core/vm/123/reboot",
 		"vm/a b?c":      "/apis/compute.infrapi.io/v1/namespaces/core/vm/a%20b%3Fc",
+		// an id holding "/", escaped: one segment
+		"vms/eu-west%2Fweb-1":                      "/apis/compute.infrapi.io/v1/namespaces/core/vms/eu-west%2Fweb-1",
+		Resource("vms", "eu-west/web-1", "reboot"): "/apis/compute.infrapi.io/v1/namespaces/core/vms/eu-west%2Fweb-1/reboot",
 	} {
 		got, err := compute.Path("core", resource)
 		require.NoError(t, err, resource)
@@ -55,6 +58,8 @@ func TestGroup_Path(t *testing.T) {
 		"empty resource":    func() (string, error) { return compute.Path("core", "/") },
 		"empty segment":     func() (string, error) { return compute.Path("core", "vm//reboot") },
 		"dot dot":           func() (string, error) { return compute.Path("core", "vm/../secret") },
+		"escaped dot dot":   func() (string, error) { return compute.Path("core", "vm/%2E%2E/secret") },
+		"bad escape":        func() (string, error) { return compute.Path("core", "vm/50%") },
 	} {
 		t.Run(name, func(t *testing.T) {
 			_, err := call()
@@ -102,10 +107,38 @@ func TestParse(t *testing.T) {
 		"empty resource": "/apis/compute.infrapi.io/v1/",
 		"dot dot":        "/apis/compute.infrapi.io/v1/namespaces/core/vm/..",
 		"cluster dot":    "/apis/compute.infrapi.io/v1/flavors/..",
+		"escaped dot":    "/apis/compute.infrapi.io/v1/namespaces/core/vm/%2E%2E",
+		"bad escape":     "/apis/compute.infrapi.io/v1/namespaces/core/vm/50%",
 	} {
 		t.Run(name, func(t *testing.T) {
 			_, err := Parse(path)
 			assert.Error(t, err)
 		})
+	}
+}
+
+// Parse reads the escaped path: a %2F within an id is no separator, and
+// Segments gives the id back unescaped. What Group.Path builds, Parse reads
+// back.
+func TestParse_escapedID(t *testing.T) {
+	built, err := compute.Path("core", Resource("vms", "eu-west/web-1", "reboot"))
+	require.NoError(t, err)
+	assert.Equal(t, "/apis/compute.infrapi.io/v1/namespaces/core/vms/eu-west%2Fweb-1/reboot", built)
+	p, err := Parse(built)
+	require.NoError(t, err)
+	assert.Equal(t, Path{API: compute.Name, Version: "v1", Namespace: "core", Resource: "vms/eu-west%2Fweb-1/reboot"}, p)
+	segments, err := Segments(p.Resource)
+	require.NoError(t, err)
+	assert.Equal(t, []string{"vms", "eu-west/web-1", "reboot"}, segments)
+}
+
+func TestSegments(t *testing.T) {
+	got, err := Segments("/vm/a%20b/")
+	require.NoError(t, err)
+	assert.Equal(t, []string{"vm", "a b"}, got)
+	assert.Equal(t, "vm/a%20b", Resource(got...))
+	for _, bad := range []string{"", "/", "vm//x", "vm/..", "vm/%2e", "vm/%zz"} {
+		_, err := Segments(bad)
+		assert.Error(t, err, bad)
 	}
 }

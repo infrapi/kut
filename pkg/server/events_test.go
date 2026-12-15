@@ -99,6 +99,7 @@ func TestWithEvents(t *testing.T) {
 	call(t, app, http.MethodPost, base, `{"name":"web-1"}`, jdoe)
 	call(t, app, http.MethodPost, base+"?fail=1", `{"name":"web-1"}`, jdoe)
 	call(t, app, http.MethodPost, base+"/web-1/reboot", "", jdoe)
+	call(t, app, http.MethodPost, base+"/eu-west%2Fweb-1/reboot", "", jdoe) // an id holding "/": one name
 	call(t, app, http.MethodPost, base+"/web-1/promote", "", jdoe)
 	call(t, app, http.MethodPut, base+"/web-1", "", jdoe)
 	call(t, app, http.MethodPut, base+"/web-2?skip=1", "", jdoe) // another object: an event of its own, but skipped
@@ -117,6 +118,7 @@ func TestWithEvents(t *testing.T) {
 		"Normal VMCreated web-1 on host h-12",
 		"Warning VMCreateFailed web-1 web-1 exists",
 		"Normal VMRebootAccepted web-1 ",
+		"Normal VMRebootAccepted eu-west/web-1 ",
 		"Normal ReleasePromoted web-1 ",
 		"Normal VMReplaced web-1 ",
 	}, got)

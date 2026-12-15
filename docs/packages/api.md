@@ -40,6 +40,19 @@ resource or action name and an instance id.
 `auth` relies on that to tell `vm` (list) from `vm/123` (get), and to grant
 `vm/123/reboot` as resource `vm/reboot`.
 
+An id may hold a `/`, a composite id such as `eu-west/web-1`. It is sent escaped, as one
+segment: `/apis/compute.infrapi.io/v1/namespaces/core/vm/eu-west%2Fweb-1`. A resource, as
+`Path` takes it and `Parse` returns it, is therefore its segments escaped and joined by
+`/`: `vm/eu-west%2Fweb-1`. `Resource(segments...)` builds one, `Segments(resource)` takes it
+apart, unescaped:
+
+```go
+compute.Path("core", api.Resource("vm", "eu-west/web-1", "reboot"))
+// /apis/compute.infrapi.io/v1/namespaces/core/vm/eu-west%2Fweb-1/reboot
+api.Segments("vm/eu-west%2Fweb-1/reboot")
+// ["vm" "eu-west/web-1" "reboot"]
+```
+
 The package has no dependency, so a client importing it does not pull in gin.
 
 ## Group
@@ -58,21 +71,26 @@ compute := api.Group{Name: "compute.infrapi.io", Version: "v1"}
 | `Validate()` | the first field out of form |
 | `Root()` | `/apis/compute.infrapi.io/v1` |
 | `NamespacePath(ns)` | `/apis/compute.infrapi.io/v1/namespaces/{ns}`, `ns` as given, so `":namespace"` makes a route pattern |
-| `Path(ns, resource)` | the full path, each segment of `resource` escaped, or an error |
+| `Path(ns, resource)` | the full path, `resource` escaped segments (see above): `"vm/a b"` gives `vm/a%20b`, or an error |
 
 ## Parse
 
 ```go
-p, err := api.Parse(r.URL.Path)
+p, err := api.Parse(r.URL.EscapedPath())
 // p.API       "compute.infrapi.io"
 // p.Version   "v1"
 // p.Namespace "core"
 // p.Resource  "vm/123/reboot"
 ```
 
-`Parse` takes an unescaped path, `net/http`'s `URL.Path`, and refuses anything outside the
-layout: another prefix, a missing `namespaces` segment, a group that is not a full name, an
-invalid version or namespace, an empty resource, or a `.` or `..` segment.
+`Parse` takes the escaped path, `net/http`'s `URL.EscapedPath()`, never `URL.Path`, where a
+`%2F` within an id would be a separator. It refuses anything outside the layout: another
+prefix, a missing `namespaces` segment, a group that is not a full name, an invalid version or
+namespace, an empty resource, a segment that does not unescape, or a `.` or `..` segment,
+escaped or not.
+
+[`server`](server.md)'s engine routes on the escaped path too (gin's `UseRawPath`): a handler
+gets `c.Param("id")` unescaped, `eu-west/web-1`, and a raw `/` in an id is no route, a `404`.
 
 A namespace is a lower case DNS label; `ValidateNamespace` checks one on its own.
 

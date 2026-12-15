@@ -84,6 +84,11 @@ func NewServerGin(cfg *config.AppConfig, roots []string, opts ...Option) (*gin.E
 
 	ginMode(cfg.AppLogLevel)
 	app := gin.New()
+	// Route on the escaped path: an id may hold a "/", a composite id such
+	// as eu-west/web-1, sent as %2F, which must stay within its segment. Handlers get it unescaped (gin's
+	// UnescapePathValues); pkg/auth and the events read EscapedPath() for
+	// the same reason. A raw "/" in an id is no route, a 404.
+	app.UseRawPath = true
 	app.Use(logMiddlewares(cfg.AppLogFormat, gin.DefaultWriter)...)
 	app.Use(spans(cfg.AppName, rs), correlate)
 

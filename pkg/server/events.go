@@ -85,12 +85,17 @@ func eventsMiddleware(rec *events.Recorder, hooks []EventHooks) gin.HandlerFunc 
 		if off {
 			return
 		}
-		p, err := api.Parse(c.Request.URL.Path)
+		// The escaped path: a %2F within an id is no separator.
+		p, err := api.Parse(c.Request.URL.EscapedPath())
 		if err != nil {
 			return
 		}
-		kind, verb := operationParts(operation, p.Resource, method)
-		name := nameOf(p.Resource)
+		segs, err := api.Segments(p.Resource)
+		if err != nil {
+			return
+		}
+		kind, verb := operationParts(operation, segs, method)
+		name := nameOf(segs)
 		if name == "" {
 			var named struct {
 				Name string `json:"name"`
@@ -100,7 +105,7 @@ func eventsMiddleware(rec *events.Recorder, hooks []EventHooks) gin.HandlerFunc 
 			}
 		}
 		e := events.Event{
-			Regarding: events.Regarding{API: p.API, Namespace: p.Namespace, Resource: resourceOf(p.Resource), Name: name},
+			Regarding: events.Regarding{API: p.API, Namespace: p.Namespace, Resource: segs[0], Name: name},
 			Action:    verb, User: user, RequestID: c.GetHeader(RequestIDHeader), Details: said.Details, Note: said.Note,
 		}
 		status := c.Writer.Status()
@@ -149,7 +154,7 @@ func eventExtension(op *openapi3.Operation) (reason string, off bool) {
 // operationParts are an operation's kind and verb, from its operationId
 // (createVM: VM, create); without a contract, from the path and method
 // (vms/web-1, POST: Vm, create).
-func operationParts(op *openapi3.Operation, resource, method string) (kind, verb string) {
+func operationParts(op *openapi3.Operation, segs []string, method string) (kind, verb string) {
 	if op != nil && op.OperationID != "" {
 		id := op.OperationID
 		i := strings.IndexFunc(id, unicode.IsUpper)
@@ -157,7 +162,6 @@ func operationParts(op *openapi3.Operation, resource, method string) (kind, verb
 			return id[i:], id[:i]
 		}
 	}
-	segs := strings.Split(strings.Trim(resource, "/"), "/")
 	kind = upper(strings.TrimSuffix(segs[0], "s"))
 	switch method {
 	case http.MethodPost:
@@ -200,15 +204,9 @@ func upper(s string) string {
 	return strings.ToUpper(s[:1]) + s[1:]
 }
 
-// resourceOf and nameOf take a resource path apart: vms/web-1/reboot is
-// vms, web-1.
-func resourceOf(resource string) string {
-	segs := strings.Split(strings.Trim(resource, "/"), "/")
-	return segs[0]
-}
-
-func nameOf(resource string) string {
-	segs := strings.Split(strings.Trim(resource, "/"), "/")
+// nameOf is the object a resource's segments (api.Segments) name: web-1
+// for vms/web-1/reboot, "" for vms.
+func nameOf(segs []string) string {
 	if len(segs) < 2 {
 		return ""
 	}
