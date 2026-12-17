@@ -22,13 +22,13 @@ of its own:
   spec`.
 
 [`auth.ClientCredentials`](auth.md#the-apis-own-tokens) gets the tokens. See
-Kayra's [API identity](https://infrapi.github.io/kayra/architecture/auth/api-identity/)
+Kayra's [API identity](https://infrapi.io/products/kayra/docs/architecture/auth/api-identity/)
 for the registration and the rights.
 
 ## The key
 
 Keys are EC P-256, in PEM: PKCS#8 (`PRIVATE KEY`) or SEC 1 (`EC PRIVATE
-KEY`), as [`infrapi-cli app keygen`](https://infrapi.github.io/cli/getting-started/#1-install)
+KEY`), as [`infrapi-cli app keygen`](https://infrapi.io/products/cli/docs/getting-started/#1-install)
 and `openssl ecparam -name prime256v1 -genkey` write them.
 
 ```go

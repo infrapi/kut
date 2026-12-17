@@ -415,7 +415,7 @@ engine, err := server.NewServerGin(cfg, roots, server.WithAuth(kayra.Middleware(
 - **Its user:** the one Kayra's check answered ([`auth.RequireAccess`](auth.md#authorizing-apiresourceverb-access));
   its `request_id`, the request's `X-Request-Id`.
 - **No event** for a read, a request the check refused or its contract
-  refused (the [audit](https://infrapi.github.io/kayra/architecture/audit/)
+  refused (the [audit](https://infrapi.io/products/kayra/docs/architecture/audit/)
   has it), or an `-/` route.
 - **In the contract:** `x-infrapi-event: {reason: ReleasePromoted}` names an
   operation's reason, and `x-infrapi-event: false` records none.

@@ -11,7 +11,7 @@ import "github.com/infrapi/kut/pkg/events"
 ```
 
 Reports what happened to the service's resources to Kayra's
-[events.infrapi.io](https://infrapi.github.io/kayra/architecture/events/):
+[events.infrapi.io](https://infrapi.io/products/kayra/docs/architecture/events/):
 a VM created, a reboot that failed. `Recorder` does what Kubernetes'
 `EventRecorder` does. It never blocks the caller and never fails it, because
 events are best effort.
@@ -78,5 +78,5 @@ is counted in it, and a new one is dropped.
 `INFRAPI_EVENTS_ENABLED` (false: the log only), `INFRAPI_EVENTS_QUEUE`,
 `INFRAPI_EVENTS_BATCH`, `INFRAPI_EVENTS_SERIES_WINDOW`,
 `INFRAPI_EVENTS_SPAM_BURST` and `INFRAPI_EVENTS_SPAM_REFILL`. A project of
-[`infrapi-cli app init`](https://infrapi.github.io/cli/getting-started/#1-install)
+[`infrapi-cli app init`](https://infrapi.io/products/cli/docs/getting-started/#1-install)
 builds its recorder from them.
