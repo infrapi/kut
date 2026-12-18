@@ -66,6 +66,9 @@ type Options struct {
 	NoPlans bool
 	// Include, when set, selects the operations to expose, after Writes.
 	Include func(Operation) bool
+	// WritesFor, when set, decides Writes per write operation: whether it
+	// is a tool itself. Its plan_ tool, when it has one, stays either way.
+	WritesFor func(Operation) bool
 	// Forward lists the request headers passed on to the service's handler
 	// for every call; Authorization, X-Request-Id and Traceparent unless
 	// set.
@@ -178,10 +181,11 @@ func New(contract []byte, handler http.Handler, opts Options) (*Handler, error) 
 			if excluded(op) {
 				continue
 			}
-			if opts.Include != nil && !opts.Include(Operation{Method: method, Path: path, OperationID: op.OperationID, Tags: op.Tags}) {
+			operation := Operation{Method: method, Path: path, OperationID: op.OperationID, Tags: op.Tags}
+			if opts.Include != nil && !opts.Include(operation) {
 				continue
 			}
-			for _, v := range variants(method, item, op, opts) {
+			for _, v := range variants(method, item, op, operation, opts) {
 				t, def, err := build(method, path, item, op, defs, v)
 				if err != nil {
 					return nil, fmt.Errorf("mcp: %s %s: %w", method, path, err)
@@ -284,9 +288,9 @@ type variant struct {
 }
 
 // variants are the tools an operation makes, per Options: a read one tool;
-// a write with a dryRun parameter its plan_ tool, and itself with Writes;
-// another write itself with Writes only.
-func variants(method string, item *openapi3.PathItem, op *openapi3.Operation, opts Options) []variant {
+// a write with a dryRun parameter its plan_ tool, and itself with Writes
+// (WritesFor's answer when set); another write itself with Writes only.
+func variants(method string, item *openapi3.PathItem, op *openapi3.Operation, operation Operation, opts Options) []variant {
 	if method == http.MethodGet || method == http.MethodHead {
 		return []variant{{}}
 	}
@@ -298,7 +302,11 @@ func variants(method string, item *openapi3.PathItem, op *openapi3.Operation, op
 	}
 	var out []variant
 	plans := dry && !opts.NoPlans
-	if opts.Writes {
+	writes := opts.Writes
+	if opts.WritesFor != nil {
+		writes = opts.WritesFor(operation)
+	}
+	if writes {
 		out = append(out, variant{hideDryRun: plans})
 	}
 	if plans {
