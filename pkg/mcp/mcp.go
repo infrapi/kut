@@ -138,10 +138,17 @@ type tool struct {
 }
 
 type param struct {
-	name     string
+	name string
+	// arg is the tool's argument: name, or query_<name> for a query
+	// parameter named as a path parameter is.
+	arg      string
 	in       string // path or query
 	required bool
 }
+
+// queryPrefix names the argument of a query parameter that has a path
+// parameter's name: ?namespace= beside /namespaces/{namespace}.
+const queryPrefix = "query_"
 
 // New builds the MCP server of the contract, an OpenAPI 3 document in JSON
 // or YAML, and returns its Streamable HTTP handler, stateless so that any
@@ -323,6 +330,12 @@ func build(method, path string, item *openapi3.PathItem, op *openapi3.Operation,
 	params := append(openapi3.Parameters{}, item.Parameters...)
 	params = append(params, op.Parameters...)
 
+	inPath := map[string]bool{}
+	for _, p := range params {
+		if p.Value != nil && p.Value.In == openapi3.ParameterInPath {
+			inPath[p.Value.Name] = true
+		}
+	}
 	props := map[string]any{}
 	var required []string
 	for _, p := range params {
@@ -340,10 +353,20 @@ func build(method, path string, item *openapi3.PathItem, op *openapi3.Operation,
 		if v.Description != "" {
 			s["description"] = v.Description
 		}
-		props[v.Name] = s
-		t.params = append(t.params, param{name: v.Name, in: v.In, required: v.Required})
+		arg := v.Name
+		if v.In == openapi3.ParameterInQuery && inPath[v.Name] {
+			// one argument would fill both: the query's gets a name of its own
+			arg = queryPrefix + v.Name
+			desc, _ := s["description"].(string)
+			s["description"] = strings.TrimSpace(desc + " (the query parameter " + v.Name + ", not the path's)")
+		}
+		if _, taken := props[arg]; taken {
+			return tool{}, nil, fmt.Errorf("parameter %s: the argument %s is taken", v.Name, arg)
+		}
+		props[arg] = s
+		t.params = append(t.params, param{name: v.Name, arg: arg, in: v.In, required: v.Required})
 		if v.Required {
-			required = append(required, v.Name)
+			required = append(required, arg)
 		}
 	}
 	if rb := op.RequestBody; rb != nil && rb.Value != nil {
@@ -457,10 +480,10 @@ func request(ctx context.Context, t tool, args map[string]any) (*http.Request, e
 	path := t.path
 	query := url.Values{}
 	for _, p := range t.params {
-		v, ok := args[p.name]
+		v, ok := args[p.arg]
 		if !ok || v == nil {
 			if p.required {
-				return nil, fmt.Errorf("%s is required", p.name)
+				return nil, fmt.Errorf("%s is required", p.arg)
 			}
 			continue
 		}

@@ -399,3 +399,40 @@ func TestToolsRefused(t *testing.T) {
 		})
 	}
 }
+
+// A query parameter named as a path parameter is an argument of its own,
+// query_<name>: one argument filled both, the query taking the path's value.
+func TestQueryParameterNamedAsAPathOne(t *testing.T) {
+	const lookup = `{
+  "openapi": "3.0.3",
+  "info": {"title": "things", "version": "v1"},
+  "paths": {
+    "/v1/namespaces/{namespace}/thing": {
+      "parameters": [{"name": "namespace", "in": "path", "required": true, "schema": {"type": "string"}}],
+      "get": {
+        "operationId": "readThings",
+        "parameters": [{"name": "namespace", "in": "query", "description": "The group to list.", "schema": {"type": "string"}}],
+        "responses": {"200": {"description": "The things"}}
+      }
+    }
+  }
+}`
+	s := &service{}
+	session := connectContract(t, s, lookup, mcp.Options{Name: "things"}, "good")
+	tool := toolNames(t, session)["read_things"]
+	require.NotNil(t, tool)
+	raw, err := json.Marshal(tool.InputSchema)
+	require.NoError(t, err)
+	assert.Contains(t, string(raw), `"query_namespace":{"description":"The group to list. (the query parameter namespace, not the path's)"`)
+	assert.Contains(t, string(raw), `"required":["namespace"]`)
+
+	_, err = session.CallTool(context.Background(), &sdk.CallToolParams{Name: "read_things",
+		Arguments: map[string]any{"namespace": "acme", "query_namespace": "prod"}})
+	require.NoError(t, err)
+	assert.Equal(t, "GET /v1/namespaces/acme/thing?namespace=prod", s.calls[len(s.calls)-1])
+
+	_, err = session.CallTool(context.Background(), &sdk.CallToolParams{Name: "read_things",
+		Arguments: map[string]any{"namespace": "acme"}})
+	require.NoError(t, err)
+	assert.Equal(t, "GET /v1/namespaces/acme/thing", s.calls[len(s.calls)-1], "no query: every group")
+}

@@ -62,6 +62,9 @@ then a parameter of the write's tool.
 - The result is the response body: as structured content when it is a JSON
   object. A status of 400 or more is a tool error whose text is the body, an
   `application/problem+json` the agent can read and act on.
+- A query parameter named as a path parameter is (`?namespace=` beside
+  `/namespaces/{namespace}`) is the argument `query_<name>`: the path's
+  keeps the name.
 - `Options.Include` selects operations, by method, path, `operationId` or
   tags.
 - `Options.WritesFor` decides `Writes` per write operation, by the same
