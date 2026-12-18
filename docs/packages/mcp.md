@@ -64,6 +64,9 @@ then a parameter of the write's tool.
   `application/problem+json` the agent can read and act on.
 - `Options.Include` selects operations, by method, path, `operationId` or
   tags.
+- `Options.WritesFor` decides `Writes` per write operation, by the same
+  fields: whether it is a tool itself, over `Options.Writes`. Its `plan_`
+  tool stays either way: one resource writable, the others read only, say.
 - An operation whose `x-infrapi-mcp` extension is `false` is not a tool.
 - `Options.Tools` adds tools of the service's own: a name, an input schema,
   hints, and `Request`, which turns the agent's arguments into the HTTP

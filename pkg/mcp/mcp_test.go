@@ -167,6 +167,18 @@ func TestWrites(t *testing.T) {
 	assert.False(t, tools["create_thing"].Annotations.ReadOnlyHint)
 }
 
+// WritesFor decides per write operation, over Writes; a write with a dry
+// run keeps its plan_ tool either way.
+func TestWritesFor(t *testing.T) {
+	createOnly := func(op mcp.Operation) bool { return op.Method == http.MethodPost }
+	tools := toolNames(t, connect(t, &service{}, mcp.Options{Name: "things", WritesFor: createOnly}, "good"))
+	assert.Equal(t, []string{"create_thing", "get_thing", "plan_create_thing"}, keys(tools))
+
+	none := func(mcp.Operation) bool { return false }
+	tools = toolNames(t, connect(t, &service{}, mcp.Options{Name: "things", Writes: true, WritesFor: none}, "good"))
+	assert.Equal(t, []string{"get_thing", "plan_create_thing"}, keys(tools), "WritesFor wins over Writes")
+}
+
 // NoPlans: no plan_ tool; with Writes, the dry run is a parameter of the
 // write's tool.
 func TestNoPlans(t *testing.T) {
