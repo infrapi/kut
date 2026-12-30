@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"net/http"
 	"strings"
 
 	"github.com/getkin/kin-openapi/openapi3"
@@ -66,6 +67,7 @@ func (cr *contractRouter) validate(c *gin.Context) {
 				// Authentication is enforced in front of the service: a
 				// contract declares its scheme for its documentation's sake.
 				AuthenticationFunc: openapi3filter.NoopAuthenticationFunc,
+				ExcludeRequestBody: omittedBody(c.Request, route.Operation),
 			},
 		})
 		if err != nil {
@@ -76,6 +78,14 @@ func (cr *contractRouter) validate(c *gin.Context) {
 		break
 	}
 	c.Next()
+}
+
+// omittedBody tells a request that leaves out a body its operation does not
+// require. kin-openapi decodes an empty body, and refuses it, once the
+// request has the contract's Content-Type, which clients send whether there
+// is a body or not: pkg/client does.
+func omittedBody(req *http.Request, op *openapi3.Operation) bool {
+	return req.ContentLength == 0 && op.RequestBody != nil && op.RequestBody.Value != nil && !op.RequestBody.Value.Required
 }
 
 // reason keeps what a caller can act on: kin-openapi appends the whole schema

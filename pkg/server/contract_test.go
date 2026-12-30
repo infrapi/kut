@@ -99,6 +99,53 @@ func TestWithOpenAPI_refusesAnInvalidContract(t *testing.T) {
 	assert.ErrorContains(t, err, `OpenAPI document "broken"`)
 }
 
+var tokensV1 = OpenAPISpec{Name: "tokens v1", Path: "tokens/v1.yaml", Content: []byte(`openapi: 3.0.3
+info: {title: Tokens, version: "1"}
+paths:
+  /tokens/v1/optional:
+    post:
+      parameters:
+        - {name: limit, in: query, schema: {type: integer, minimum: 1}}
+      requestBody:
+        content: {application/json: {schema: {$ref: '#/components/schemas/Request'}}}
+      responses: {"201": {description: created}}
+  /tokens/v1/required:
+    post:
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: '#/components/schemas/Request'}}}
+      responses: {"201": {description: created}}
+components:
+  schemas:
+    Request: {type: object, additionalProperties: false, properties: {expires_in: {type: string}}}
+`)}
+
+// A body the contract does not require may be left out, the Content-Type
+// sent (call always does) or not; one sent is checked, as is the rest of
+// the request, and a required one may not be left out.
+func TestWithOpenAPI_optionalBody(t *testing.T) {
+	app, err := NewServerGin(testAppConfig(t), []string{testRoot}, WithOpenAPI(tokensV1))
+	require.NoError(t, err)
+	created := func(c *gin.Context) { c.Status(http.StatusCreated) }
+	app.POST("/tokens/v1/optional", created)
+	app.POST("/tokens/v1/required", created)
+
+	for name, c := range map[string]struct {
+		path, body, contentType string
+		code                    int
+	}{
+		"left out":                         {"/tokens/v1/optional", "", "application/json", http.StatusCreated},
+		"left out, no Content-Type":        {"/tokens/v1/optional", "", "", http.StatusCreated},
+		"sent":                             {"/tokens/v1/optional", `{"expires_in":"1h"}`, "application/json", http.StatusCreated},
+		"sent, off the contract":           {"/tokens/v1/optional", `{"nope":1}`, "application/json", http.StatusBadRequest},
+		"left out, a query off the schema": {"/tokens/v1/optional?limit=0", "", "application/json", http.StatusBadRequest},
+		"required, left out":               {"/tokens/v1/required", "", "application/json", http.StatusBadRequest},
+	} {
+		code, body := call(t, app, http.MethodPost, c.path, c.body, map[string]string{"Content-Type": c.contentType})
+		assert.Equal(t, c.code, code, "%s: %v", name, body)
+	}
+}
+
 var idsV1 = OpenAPISpec{Name: "vms v1", Path: "vms/v1.yaml", Content: []byte(`openapi: 3.0.3
 info: {title: VMs, version: "1"}
 paths:
